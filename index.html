@@ -183,7 +183,7 @@ footer a:hover{text-decoration:underline}
 
     <label for="topic">विषय चुनें</label>
 
-<select id="topic" required onchange="currentTopic = this.value; renderLeaderboard()">
+<select id="topic" required onchange="currentTopic = this.value; localStorage.setItem('selectedSanskritTopic', currentTopic); renderLeaderboard()">
         <option value="upapada">उपपद विभक्ति</option>
         <option value="manuswara">मोऽनुस्वारः सन्धि</option>
         <option value="jashtva">जश्त्व सन्धि</option>
@@ -397,7 +397,10 @@ const questions = [
 
 let selected = null;
 let currentRoll = 0;
-let currentTopic = "upapada";
+let currentTopic = localStorage.getItem("selectedSanskritTopic") || "upapada";
+
+document.getElementById("topic").value = currentTopic;
+
 let activeQuestions = questions;
 const questionSets = {
     upapada: questions,
